@@ -64,6 +64,9 @@ foreach ($lang in @('es','en')) {
   }
 
   $json = $payload | ConvertTo-Json -Depth 100 -Compress
+  # Escapar '</' para que un '</script>' en el contenido no corte el <script> que carga estos datos.
+  # '<\/' es valido tanto en JSON como en JS y parsea identico a '</'.
+  $json = $json -replace '</', '<\/'
   $js   = "window.HB_DATA = window.HB_DATA || {}; window.HB_DATA.$lang = $json;"
   $out  = Join-Path $outDir "data.$lang.js"
   [System.IO.File]::WriteAllText($out, $js, [System.Text.UTF8Encoding]::new($false))

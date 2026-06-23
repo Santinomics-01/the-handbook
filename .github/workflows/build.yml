@@ -1,0 +1,40 @@
+name: Validar y construir contenido
+
+# Valida el contenido y verifica que content/data.*.js (artefactos commiteados)
+# estén en sync con los JSON fuente. Si alguien editó un JSON y olvidó correr
+# el build, este workflow falla — el drift deja de ser un bug silencioso.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/**'
+      - 'tools/**'
+      - '.github/workflows/build.yml'
+  pull_request:
+    paths:
+      - 'content/**'
+      - 'tools/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validar contenido
+        run: node tools/validate-content.mjs
+
+      - name: Reconstruir data.*.js
+        run: node tools/build-data.mjs
+
+      - name: Verificar que no haya drift con la fuente
+        run: |
+          if ! git diff --exit-code -- content/data.es.js content/data.en.js; then
+            echo "::error::content/data.*.js está desactualizado respecto a los JSON fuente. Corré 'node tools/build-data.mjs' y commiteá el resultado."
+            exit 1
+          fi
