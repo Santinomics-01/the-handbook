@@ -4,7 +4,7 @@
    Subí CACHE para invalidar todo tras un deploy (hb-vN).
    No corre bajo file:// (se registra solo en http/https).
    ============================================================ */
-var CACHE = 'hb-v1';
+var CACHE = 'hb-v2';
 
 /* Shell estático. Los data.<lang>.js NO van acá: se cachean on-demand
    en el primer fetch (cada quien cachea su idioma). */
@@ -47,33 +47,50 @@ self.addEventListener('activate', function (e) {
   );
 });
 
+function offlineResponse() { return new Response('', { status: 504, statusText: 'Offline' }); }
+function cachePut(req, res) {
+  if (res && res.ok && res.type === 'basic') {
+    var copy = res.clone();
+    caches.open(CACHE).then(function (c) { c.put(req, copy); });
+  }
+  return res;
+}
+// Para el shell que cambia en cada deploy (html, app.js, css, data.*.js):
+// red primero (fresco online), caché de respaldo (offline). Evita servir JS viejo.
+function networkFirst(req, fallbackKey) {
+  return fetch(req).then(function (res) {
+    return cachePut(req, res);
+  }).catch(function () {
+    return caches.match(req).then(function (r) {
+      if (r) return r;
+      return fallbackKey ? caches.match(fallbackKey).then(function (f) { return f || offlineResponse(); }) : offlineResponse();
+    });
+  });
+}
+// Para assets inmutables (fuentes, iconos): caché primero, revalida en segundo plano.
+function staleWhileRevalidate(req) {
+  return caches.match(req).then(function (cached) {
+    var network = fetch(req).then(function (res) { return cachePut(req, res); }).catch(function () { return null; });
+    return cached || network.then(function (r) { return r || offlineResponse(); });
+  });
+}
+
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // solo mismo origen
 
-  // Navegación → network-first con fallback al index cacheado (offline).
+  // Navegación → red primero, con fallback al index cacheado (offline).
   if (req.mode === 'navigate') {
-    e.respondWith(
-      fetch(req).catch(function () {
-        return caches.match('index.html').then(function (r) { return r || caches.match('./'); });
-      })
-    );
+    e.respondWith(networkFirst(req, 'index.html'));
     return;
   }
-
-  // Resto (css, js, data.<lang>.js, fuentes, iconos) → stale-while-revalidate.
-  e.respondWith(
-    caches.match(req).then(function (cached) {
-      var network = fetch(req).then(function (res) {
-        if (res && res.ok) {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        }
-        return res;
-      }).catch(function () { return cached; });
-      return cached || network;
-    })
-  );
+  // Código/contenido (.js, .css, incluye data.<lang>.js) → red primero para no
+  // quedar pegado a un shell viejo tras un deploy. El resto → stale-while-revalidate.
+  if (/\.(?:js|css)(?:\?|$)/.test(url.pathname)) {
+    e.respondWith(networkFirst(req));
+  } else {
+    e.respondWith(staleWhileRevalidate(req));
+  }
 });

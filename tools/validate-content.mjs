@@ -86,15 +86,21 @@ for (const name of REF_FILES) {
 // ---- Ids únicos + paridad: flashcards y procedures ----
 function idSet(arr, key) {
   const seen = new Set(), dups = [];
-  (arr || []).forEach((x) => { const v = x && x[key]; if (v == null) return; if (seen.has(v)) dups.push(v); else seen.add(v); });
-  return { seen, dups };
+  let missing = 0;
+  (arr || []).forEach((x) => {
+    const v = x && x[key];
+    if (v == null) { missing++; return; }
+    if (seen.has(v)) dups.push(v); else seen.add(v);
+  });
+  return { seen, dups, missing };
 }
 
 if (ref.flashcards) {
   for (const lang of LANGS) {
     const decks = (ref.flashcards[lang] && ref.flashcards[lang].decks) || [];
-    const { seen, dups } = idSet(decks, 'id');
+    const { seen, dups, missing } = idSet(decks, 'id');
     dups.forEach((d) => err(`flashcards.json [${lang}]: deck id duplicado "${d}"`));
+    if (missing) err(`flashcards.json [${lang}]: ${missing} deck(s) sin "id"`);
     decks.forEach((dk, i) => { if (!Array.isArray(dk.cards) || !dk.cards.length) err(`flashcards.json [${lang}] deck[${i}] (${dk.id}): sin cartas`); });
     if (lang === 'en' && ref.flashcards.es && ref.flashcards.es.decks) {
       const es = new Set((ref.flashcards.es.decks || []).map((x) => x.id));
@@ -107,7 +113,9 @@ if (ref.flashcards) {
 if (ref.procedures) {
   for (const lang of LANGS) {
     const items = (ref.procedures[lang] && ref.procedures[lang].items) || [];
-    idSet(items, 'id').dups.forEach((d) => err(`procedures.json [${lang}]: id duplicado "${d}"`));
+    const { dups, missing } = idSet(items, 'id');
+    dups.forEach((d) => err(`procedures.json [${lang}]: id duplicado "${d}"`));
+    if (missing) err(`procedures.json [${lang}]: ${missing} item(s) sin "id"`);
   }
 }
 

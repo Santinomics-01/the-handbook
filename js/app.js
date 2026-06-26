@@ -91,7 +91,7 @@
       searchTitle: 'Buscar', searchPh: 'Busca un término, cargo, premio, regla…',
       searchHint: 'Prueba con: "balotaje", "Llave Azul", "Maestre Consejero", "Two-Deep"…',
       searchNone: 'No encontramos nada con eso. Prueba con otra palabra.',
-      results: 'resultados', resultsTrunc: 'mostrando los primeros 40',
+      result: 'resultado', results: 'resultados', resultsTrunc: 'mostrando los primeros 40',
       srModules: 'Módulos', srGlossary: 'Glosario', srAwards: 'Premios y honores', srOffices: 'Cargos', srProcs: 'Procedimientos', srFacts: 'Datos',
       loading: 'Cargando…',
       noData: 'El contenido de este idioma todavía no está disponible.',
@@ -154,7 +154,7 @@
       searchTitle: 'Search', searchPh: 'Search a term, office, award, rule…',
       searchHint: 'Try: "ballot", "Flower Talk", "fees", "Two-Deep"…',
       searchNone: 'Nothing found. Try another word.',
-      results: 'results', resultsTrunc: 'showing the first 40',
+      result: 'result', results: 'results', resultsTrunc: 'showing the first 40',
       srModules: 'Modules', srGlossary: 'Glossary', srAwards: 'Honors & Awards', srOffices: 'Offices', srProcs: 'Procedures', srFacts: 'Facts',
       loading: 'Loading…',
       noData: 'Content for this language is not available yet.',
@@ -176,8 +176,9 @@
   /* Versionado/migración del esquema de localStorage: ante un cambio de forma
      futuro, saneamos las claves conocidas en vez de romper el progreso guardado. */
   var SCHEMA = 1;
-  (function migrate() {
-    if (sGet('hb_v', 0) === SCHEMA) return;
+  // Sanea las claves conocidas in-place (descarta lo malformado). Lo usan la
+  // migración de esquema Y el import de progreso, para no meter basura cruda.
+  function sanitizeStores() {
     var done = sGet('hb_done', []);
     sSet('hb_done', Array.isArray(done) ? done.filter(function (x) { return typeof x === 'string'; }) : []);
     var quiz = sGet('hb_quiz', {}), q2 = {};
@@ -191,8 +192,20 @@
       if (Array.isArray(checks[k])) c2[k] = checks[k].map(function (b) { return !!b; });
     });
     sSet('hb_checks', c2);
-    var cards = sGet('hb_cards', {});
-    if (!cards || typeof cards !== 'object' || Array.isArray(cards)) sSet('hb_cards', {});
+    var cards = sGet('hb_cards', {}), k2 = {};
+    if (cards && typeof cards === 'object' && !Array.isArray(cards)) Object.keys(cards).forEach(function (dk) {
+      var deck = cards[dk];
+      if (deck && typeof deck === 'object' && !Array.isArray(deck)) {
+        var box = {};
+        Object.keys(deck).forEach(function (i) { var v = deck[i]; if (v >= 1 && v <= 3) box[i] = v; });
+        k2[dk] = box;
+      }
+    });
+    sSet('hb_cards', k2);
+  }
+  (function migrate() {
+    if (sGet('hb_v', 0) === SCHEMA) return;
+    sanitizeStores();
     sSet('hb_v', SCHEMA);
   })();
 
@@ -252,6 +265,12 @@
       var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
     }
     return a;
+  }
+  function reducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function scrollToEl(el, block) {
+    if (el) el.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: block || 'start' });
   }
 
   /* ---------------- Carga de datos por idioma ---------------- */
@@ -365,6 +384,14 @@
       sSet('hb_lang', lang);
       document.documentElement.lang = lang;
       render();
+    });
+
+    // Skip link: enfoca el contenido sin cambiar el hash (#view confundiría al router).
+    var skipEl = app.querySelector('.skip');
+    if (skipEl) skipEl.addEventListener('click', function (e) {
+      e.preventDefault();
+      var m = document.getElementById('view');
+      if (m) m.focus();
     });
   }
 
@@ -537,7 +564,7 @@
     Array.prototype.forEach.call(view().querySelectorAll('[data-scroll]'), function (a) {
       a.addEventListener('click', function () {
         var el = document.getElementById(a.getAttribute('data-scroll'));
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        scrollToEl(el, 'start');
       });
     });
 
@@ -751,7 +778,7 @@
       Array.prototype.forEach.call(view().querySelectorAll('.aw-item'), function (el) {
         if (!target && el.getAttribute('data-name') === pre) target = el;
       });
-      if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); target.classList.add('hl-flash'); }
+      if (target) { scrollToEl(target, 'center'); target.classList.add('hl-flash'); }
     }
     document.title = t.refNames.premios + ' · The Handbook';
   }
@@ -898,7 +925,7 @@
       render();
     });
     document.getElementById('pgExport').addEventListener('click', function () {
-      var data = { hb_v: 1, hb_done: sGet('hb_done', []), hb_quiz: sGet('hb_quiz', {}), hb_checks: sGet('hb_checks', {}), hb_cards: sGet('hb_cards', {}) };
+      var data = { hb_v: SCHEMA, hb_done: sGet('hb_done', []), hb_quiz: sGet('hb_quiz', {}), hb_checks: sGet('hb_checks', {}), hb_cards: sGet('hb_cards', {}) };
       var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
@@ -907,7 +934,8 @@
       setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
     });
     document.getElementById('pgImport').addEventListener('change', function () {
-      var file = this.files && this.files[0];
+      var input = this;
+      var file = input.files && input.files[0];
       var msg = document.getElementById('pgMsg');
       if (!file) return;
       var reader = new FileReader();
@@ -919,10 +947,13 @@
           if (data.hb_quiz && typeof data.hb_quiz === 'object') sSet('hb_quiz', data.hb_quiz);
           if (data.hb_checks && typeof data.hb_checks === 'object') sSet('hb_checks', data.hb_checks);
           if (data.hb_cards && typeof data.hb_cards === 'object') sSet('hb_cards', data.hb_cards);
+          sanitizeStores(); // limpia formas internas malformadas, igual que migrate()
           msg.textContent = t.importOk;
           setTimeout(render, 700);
         } catch (e) { msg.textContent = t.importError; }
+        input.value = ''; // permite re-elegir el mismo archivo
       };
+      reader.onerror = function () { msg.textContent = t.importError; input.value = ''; };
       reader.readAsText(file);
     });
 
@@ -934,7 +965,7 @@
     var decks = (d && d.flashcards) || [];
     var deck = null;
     decks.forEach(function (x) { if (x.id === deckId) deck = x; });
-    if (!deck) return noData();
+    if (!deck || !deck.cards || !deck.cards.length) return noData();
 
     var N = deck.cards.length;
     function deckBoxes() { var all = sGet('hb_cards', {}); return all[deckId] || {}; }
@@ -1003,7 +1034,14 @@
     function grade(known) {
       var i = state.order[state.idx];
       setBox(i, known ? Math.min(3, getBox(i) + 1) : 1);
-      advance(1);
+      if (state.pending) {
+        // En "solo pendientes", una carta recién dominada sale de la rotación.
+        state.order = buildOrder(true);
+        if (state.idx >= state.order.length) state.idx = 0;
+        paint();
+      } else {
+        advance(1);
+      }
     }
     document.getElementById('fgood').addEventListener('click', function () { grade(true); });
     document.getElementById('fbad').addEventListener('click', function () { grade(false); });
@@ -1093,7 +1131,7 @@
         box.innerHTML = '<div class="empty"><span class="big">' + ico('search', 40) + '</span>' + esc(t.searchNone) + '</div>';
         return;
       }
-      var out = '<p class="muted" style="margin:2px 2px 10px;font-size:13px">' + matched + ' ' + esc(t.results) +
+      var out = '<p class="muted" style="margin:2px 2px 10px;font-size:13px">' + matched + ' ' + esc(matched === 1 ? t.result : t.results) +
         (truncated ? ' · ' + esc(t.resultsTrunc) : '') + '</p>';
       var lastType = '';
       hits.forEach(function (h) {
@@ -1112,12 +1150,13 @@
     h = h.split('?')[0];
     return h.replace(/\/+$/, '');
   }
+  function decodeSafe(s) { try { return decodeURIComponent(String(s).replace(/\+/g, ' ')); } catch (e) { return ''; } }
   function routeParam(key) {
     var qs = (location.hash.split('?')[1] || '');
     var parts = qs.split('&');
     for (var i = 0; i < parts.length; i++) {
       var kv = parts[i].split('=');
-      if (decodeURIComponent(kv[0]) === key) return decodeURIComponent((kv[1] || '').replace(/\+/g, ' '));
+      if (decodeSafe(kv[0]) === key) return decodeSafe(kv[1] || '');
     }
     return '';
   }
@@ -1129,7 +1168,6 @@
     spinner();
     ensureData(lang).then(function (ok) {
       if (route() !== r) return; // navegó mientras cargaba
-      if (!ok && r !== '') { /* permite home sin datos */ }
       var parts = r.split('/');
       if (r === '') return vHome();
       if (r === 'aprender') return vLearn();
