@@ -9,7 +9,7 @@
         "id": "l1",
         "title": "Marzo de 1919: nueve chicos y una idea",
         "blocks": [
-          { "t": "p", "text": "DeMolay nació en **marzo de 1919** en el Scottish Rite Temple de **Kansas City, Missouri**. Frank S. Land, director de servicio social del Rito Escocés (Scottish Rite), le había dado trabajo a un chico huérfano de padre: **Louis Gordon Lower**. Hablando con él entendió que muchos jóvenes como Louis buscaban compañerismo, liderazgo, inspiración y sana competencia — cosas que no siempre encontraban en su casa, la escuela o su lugar de culto." },
+          { "t": "p", "text": "DeMolay nació el **24 de marzo de 1919** en el Templo del Rito Escocés (Scottish Rite Temple) de **Kansas City, Missouri**. Frank S. Land, director de servicio social del Rito Escocés (Scottish Rite), le había dado trabajo a un chico huérfano de padre: **Louis Gordon Lower**. Hablando con él entendió que muchos jóvenes como Louis buscaban compañerismo, liderazgo, inspiración y sana competencia — cosas que no siempre encontraban en su casa, la escuela o su lugar de culto." },
           { "t": "p", "text": "Land le pidió a Louis que trajera amigos a una reunión en el Temple. Vinieron ocho. Esos nueve fueron los **fundadores originales** de DeMolay:" },
           { "t": "list", "items": [
             "Louis G. Lower (el primer DeMolay)",
@@ -58,7 +58,7 @@
           ] },
           { "t": "p", "text": "Las tres primeras Cartas Constitutivas fueron: **N.º 1** Kansas City Chapter (el **Capítulo Madre**), **N.º 2** Huron Chapter (Kansas City, Kansas) y **N.º 3** Pittsburg Chapter (Pittsburg, Kansas)." },
           { "t": "callout", "style": "key", "text": "La clase de iniciación más grande de la historia: **1.099 iniciados** en una sola jornada — Templar Chapter, Pittsburgh, Pennsylvania, 12 de febrero de 1923." },
-          { "t": "p", "text": "El Gran Consejo se convirtió en el **Supremo Consejo Internacional** (International Supreme Council) el 1 de marzo de 1954. Entre sus **Grandes Maestres** Honorarios figuran los presidentes **Franklin D. Roosevelt** (1933) y **Harry S. Truman** (1945), y el primer ministro de Canadá **John G. Diefenbaker** (1958)." },
+          { "t": "p", "text": "El Gran Consejo se convirtió en el **Supremo Consejo Internacional** (International Supreme Council) el 1 de marzo de 1954. Entre sus **Grandes Maestres** Honorarios figuran los presidentes **Franklin D. Roosevelt** (1933) y **Harry S. Truman** (1945), el primer ministro de Canadá **John G. Diefenbaker** (1958) y, más tarde, el presidente **Gerald R. Ford**." },
           { "t": "ref", "text": "La historia completa de la fundación y los primeros años", "page": "237" }
         ]
       },
@@ -79,9 +79,9 @@
         "id": "l5",
         "title": "Jacques DeMolay, nuestro homónimo",
         "blocks": [
-          { "t": "p", "text": "**Jacques DeMolay** nació en Vitrey, Haute-Saône, Francia, en **1244**. A los 21 años (1265) ingresó a los **Caballeros Templarios**, la orden militar-religiosa sancionada por el Papa en 1128 y conocida originalmente como los «Pobres Soldados en Cristo» (\"Poor Soldiers in Christ\"). En **1298** fue electo su **Gran Maestre**." },
+          { "t": "p", "text": "**Jacques DeMolay** nació hacia **1243**, en el Franco Condado de Borgoña (Francia). La tradición de la Orden lo ubica en Vitrey, y muchos historiadores en Molay, ambos en el actual departamento de Haute-Saône. En 1265, todavía joven, ingresó a los **Caballeros Templarios**, la orden militar-religiosa sancionada por el Papa en 1128 y conocida originalmente como los «Pobres Soldados en Cristo» (\"Poor Soldiers in Christ\"). Hacia **1292** fue electo su **Gran Maestre** (algunas fuentes dan 1298)." },
           { "t": "p", "text": "El rey de Francia, **Felipe el Hermoso** (Philip the Fair), quiso controlar a los Templarios y, al fracasar, decidió destruirlos. El **viernes 13 de octubre de 1307** hizo arrestar a todos los Templarios de Francia en una redada secreta. Siguieron **siete años de prisión y tortura**, y un Papa forzado a condenar a la Orden." },
-          { "t": "p", "text": "El **18 de marzo de 1314**, una comisión papal condenó a DeMolay a prisión perpetua basándose en una confesión falsificada. DeMolay y **Geoffrey de Charney** se retractaron públicamente de toda confesión — y esa misma noche fueron **quemados en la hoguera** en una isla del río Sena, mientras doblaban las campanas de Notre Dame." },
+          { "t": "p", "text": "El **18 de marzo de 1314**, una comisión papal condenó a DeMolay a prisión perpetua basándose en una confesión falsificada. DeMolay y **Geoffrey de Charney** se retractaron públicamente de toda confesión — y esa misma noche fueron **quemados en la hoguera** en una isla del río Sena, mientras doblaban las campanas de Notre Dame. El 18 de marzo es la fecha que conmemora la Orden; los historiadores debaten el día exacto (entre el 11 y el 19 de marzo)." },
           { "t": "callout", "style": "key", "text": "Sus últimas palabras, según la tradición: **«Morimos inocentes. El decreto que nos condena es un decreto injusto»** (\"We die innocent. The decree which condemns us is an unjust decree.\"). Murió antes que traicionar a sus compañeros. Por eso el **18 de marzo** es la fecha más importante del calendario DeMolay." },
           { "t": "p", "text": "Su legado para cada DeMolay: **verdad, tolerancia, coraje y fidelidad**. Hoy una placa conmemorativa marca el lugar de su muerte en París." },
           { "t": "ref", "text": "La biografía completa de Jacques DeMolay", "page": "244" }
@@ -103,7 +103,7 @@
       }
     ],
     "quiz": [
-      { "q": "¿Dónde y cuándo se fundó DeMolay?", "options": ["Kansas City, Missouri, en marzo de 1919", "St. Louis, Missouri, en 1921", "Kansas City, Kansas, en 1920", "Baltimore, Maryland, en 1919"], "correct": 0, "explain": "Frank S. Land reunió a los nueve fundadores en el Scottish Rite Temple de Kansas City, Missouri, en marzo de 1919." },
+      { "q": "¿Dónde y cuándo se fundó DeMolay?", "options": ["Kansas City, Missouri, en marzo de 1919", "St. Louis, Missouri, en 1921", "Kansas City, Kansas, en 1920", "Baltimore, Maryland, en 1919"], "correct": 0, "explain": "Frank S. Land reunió a los nueve fundadores en el Scottish Rite Temple de Kansas City, Missouri, el 24 de marzo de 1919." },
       { "q": "¿Quién fue el primer DeMolay?", "options": ["Gorman A. McBride", "Averill C. Tatlock", "Louis Gordon Lower", "Frank A. Marshall"], "correct": 2, "explain": "Louis Gordon Lower fue el chico al que Land le dio trabajo y quien trajo a sus ocho amigos; fue el primero en tomar la Obligación." },
       { "q": "¿Quién escribió el Ritual de DeMolay?", "options": ["Frank A. Marshall, en 1919", "Frank S. Land, en 1920", "Alexander G. Cochran, en 1921", "Louis Lower, en 1919"], "correct": 0, "explain": "Marshall, periodista del Kansas City Journal, escribió ambos grados en 1919, y el Ritual permanece casi sin cambios desde entonces." },
       { "q": "¿Qué pasó el viernes 13 de octubre de 1307?", "options": ["Jacques DeMolay fue quemado en la hoguera", "Todos los Templarios de Francia fueron arrestados", "Jacques DeMolay fue electo Gran Maestre", "Se fundó la Orden de los Templarios"], "correct": 1, "explain": "Felipe el Hermoso ordenó la captura secreta y simultánea de todos los Templarios de Francia ese viernes 13." },
@@ -122,7 +122,7 @@
         "id": "l1",
         "title": "March 1919: nine boys and an idea",
         "blocks": [
-          { "t": "p", "text": "DeMolay was born in **March 1919** at the Scottish Rite Temple in **Kansas City, Missouri**. Frank S. Land, the Scottish Rite's social service director, had given a job to a fatherless boy named **Louis Gordon Lower**. Talking with him, Land realized many boys like Louis were looking for companionship, leadership, inspiration and healthy competition — things they couldn't always find at home, school or church." },
+          { "t": "p", "text": "DeMolay was born on **March 24, 1919**, at the Scottish Rite Temple in **Kansas City, Missouri**. Frank S. Land, the Scottish Rite's social service director, had given a job to a fatherless boy named **Louis Gordon Lower**. Talking with him, Land realized many boys like Louis were looking for companionship, leadership, inspiration and healthy competition — things they couldn't always find at home, school or church." },
           { "t": "p", "text": "Land asked Louis to bring some friends to a get-together at the Temple. Eight came along. Those nine became DeMolay's **original founders**:" },
           { "t": "list", "items": [
             "Louis G. Lower (the first DeMolay)",
@@ -192,9 +192,9 @@
         "id": "l5",
         "title": "Jacques DeMolay, our namesake",
         "blocks": [
-          { "t": "p", "text": "**Jacques DeMolay** was born in Vitrey, Haute-Saône, France, in **1244**. At 21 (1265) he joined the **Knights Templar**, the military-religious order sanctioned by the Pope in 1128 and originally known as the \"Poor Soldiers in Christ.\" In **1298** he was elected its **Grand Master**." },
+          { "t": "p", "text": "**Jacques DeMolay** was born around **1243** in the County of Burgundy (France). DeMolay tradition places his birth in Vitrey, and many historians in Molay, both in today's Haute-Saône. In 1265, still a young man, he joined the **Knights Templar**, the military-religious order sanctioned by the Pope in 1128 and originally known as the \"Poor Soldiers in Christ.\" Around **1292** he was elected its **Grand Master** (some sources give 1298)." },
           { "t": "p", "text": "King **Philip the Fair** of France tried to control the Templars and, failing that, set out to destroy them. On **Friday, October 13, 1307**, he had every Templar in France arrested in a secret raid. **Seven years of prison and torture** followed, with a Pope forced to condemn the Order." },
-          { "t": "p", "text": "On **March 18, 1314**, a papal commission sentenced DeMolay to life in prison based on a forged confession. DeMolay and **Geoffrey de Charney** publicly retracted every confession — and that same night they were **burned at the stake** on an island in the River Seine, while the bells of Notre Dame tolled." },
+          { "t": "p", "text": "On **March 18, 1314**, a papal commission sentenced DeMolay to life in prison based on a forged confession. DeMolay and **Geoffrey de Charney** publicly retracted every confession — and that same night they were **burned at the stake** on an island in the River Seine, while the bells of Notre Dame tolled. March 18 is the date the Order commemorates; historians debate the exact day (between March 11 and 19)." },
           { "t": "callout", "style": "key", "text": "His last words, as tradition records them: **\"We die innocent. The decree which condemns us is an unjust decree.\"** He died rather than betray his companions. That is why **March 18** is the most important date on the DeMolay calendar." },
           { "t": "p", "text": "His legacy for every DeMolay: **truth, tolerance, courage and fidelity**. Today a commemorative plaque marks the site of his death in Paris." },
           { "t": "ref", "text": "The full biography of Jacques DeMolay", "page": "244" }
@@ -216,7 +216,7 @@
       }
     ],
     "quiz": [
-      { "q": "Where and when was DeMolay founded?", "options": ["Kansas City, Missouri, in March 1919", "St. Louis, Missouri, in 1921", "Kansas City, Kansas, in 1920", "Baltimore, Maryland, in 1919"], "correct": 0, "explain": "Frank S. Land gathered the nine founders at the Scottish Rite Temple in Kansas City, Missouri, in March 1919." },
+      { "q": "Where and when was DeMolay founded?", "options": ["Kansas City, Missouri, in March 1919", "St. Louis, Missouri, in 1921", "Kansas City, Kansas, in 1920", "Baltimore, Maryland, in 1919"], "correct": 0, "explain": "Frank S. Land gathered the nine founders at the Scottish Rite Temple in Kansas City, Missouri, on March 24, 1919." },
       { "q": "Who was the first DeMolay?", "options": ["Gorman A. McBride", "Averill C. Tatlock", "Louis Gordon Lower", "Frank A. Marshall"], "correct": 2, "explain": "Louis Gordon Lower was the boy Land hired and who brought his eight friends; he was the first to take the obligation." },
       { "q": "Who wrote the DeMolay Ritual?", "options": ["Frank A. Marshall, in 1919", "Frank S. Land, in 1920", "Alexander G. Cochran, in 1921", "Louis Lower, in 1919"], "correct": 0, "explain": "Marshall, a Kansas City Journal newspaperman, wrote both degrees in 1919, and the Ritual remains virtually unchanged." },
       { "q": "What happened on Friday, October 13, 1307?", "options": ["Jacques DeMolay was burned at the stake", "Every Templar in France was arrested", "Jacques DeMolay was elected Grand Master", "The Templar order was founded"], "correct": 1, "explain": "Philip the Fair ordered the secret, simultaneous capture of all Templars in France on that Friday the 13th." },
